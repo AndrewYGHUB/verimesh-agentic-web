@@ -6,16 +6,27 @@ All agent reasoning, cross-origin federation, policy evaluation, and cryptograph
 
 ---
 
+## Live HTTPS Demos & Source Repository
+
+- **GitHub Repository**: https://github.com/AndrewYGHUB/verimesh-agentic-web
+- **VeriMesh Procurement Desk** (`verimesh_desk`): https://andrewyghub.github.io/verimesh-agentic-web/ ([agent-manifest.json](https://andrewyghub.github.io/verimesh-agentic-web/agent-manifest.json) · [verimesh_desk.network.json](https://andrewyghub.github.io/verimesh-agentic-web/verimesh_desk.network.json))
+- **NordGrid Green Compute Exchange** (`nordgrid_compute`): https://andrewyghub.github.io/verimesh-agentic-web/nordgrid/ ([agent-manifest.json](https://andrewyghub.github.io/verimesh-agentic-web/nordgrid/agent-manifest.json) · [nordgrid_compute.network.json](https://andrewyghub.github.io/verimesh-agentic-web/nordgrid/nordgrid_compute.network.json))
+- **HeliosGrid Reserve & EcoAudit** (`helios_ecoaudit`): https://andrewyghub.github.io/verimesh-agentic-web/helios/ ([agent-manifest.json](https://andrewyghub.github.io/verimesh-agentic-web/helios/agent-manifest.json) · [helios_ecoaudit.network.json](https://andrewyghub.github.io/verimesh-agentic-web/helios/helios_ecoaudit.network.json))
+
+All three live HTTPS endpoints serve CORS-enabled manifests, compiled `.network.json` graphs, `.well-known/agent-card.json` (A2A), `.well-known/nanda-agent.json` (NANDA), and interactive offline WebCrypto ECDSA P-256 verification without requiring an API key.
+
+---
+
 ## Architecture Overview
 
-VeriMesh federates three independent static origins and ships a standalone, zero-dependency browser/Node ESM trust toolkit (`packages/oaw-trust-kit`):
+VeriMesh federates three independent static origins (and also builds a unified GitHub Pages HTTPS bundle) alongside a standalone, zero-dependency browser/Node ESM trust toolkit (`packages/oaw-trust-kit`):
 
-| Origin / Package | Local Loopback Origin | Default Production Host | Responsibilities |
-|---|---|---|---|
-| **Origin 1: `verimesh-desk`** | `http://127.0.0.1:8080` | `https://verimesh-desk.pages.dev` | Buyer procurement workbench, 3-agent internal network (`verimesh_concierge`, `procurement_negotiator`, `settlement_executor`), CRUSE chart/table/form rendering, receipt verifier, local irreversible settlement (`commit_settlement`, `revoke_settlement`). |
-| **Origin 2: `nordgrid-compute`** | `http://localhost:8081` | `https://nordgrid-compute.pages.dev` | Nordic hydro/geothermal low-carbon compute exchange (`8-18 gCO2e/kWh`), ECDSA P-256 signed quotes, hidden-iframe read bridge, independent confirmation popup for `lock_capacity_reservation` writing `sly_data.nordgrid_reservation_token`. |
-| **Origin 3: `helios-ecoaudit`** | `http://[::1]:8083` | `https://helios-ecoaudit.pages.dev` | Solar/nuclear fallback compute node (`22-35 gCO2e/kWh`) and independent EcoAudit signature & carbon auditor, independent confirmation popup for `open_arbitration_escrow` writing `sly_data.escrow_receipt_id`. |
-| **SDK: `packages/oaw-trust-kit`** | Zero-dependency ESM | Reusable across any OAW site | Deterministic canonical JSON & WebCrypto ECDSA P-256 signing/verification (`crypto-receipt.js`), declarative policy guard & price-drift protection (`policy-guard.js`), CRUSE v1 presentation builders (`cruse-builders.js`), and `<oaw-trust-inspector>` Web Component (`trust-inspector.js`). |
+| Origin / Package | Local Loopback Origin | Live HTTPS Demo | Multi-Origin Deployment Default | Responsibilities |
+|---|---|---|---|---|
+| **Origin 1: `verimesh-desk`** | `http://127.0.0.1:8080` | `https://andrewyghub.github.io/verimesh-agentic-web/` | `https://verimesh-desk.pages.dev` | Buyer procurement workbench, 3-agent internal network (`verimesh_concierge`, `procurement_negotiator`, `settlement_executor`), CRUSE chart/table/form rendering, receipt verifier, local irreversible settlement (`commit_settlement`, `revoke_settlement`). |
+| **Origin 2: `nordgrid-compute`** | `http://localhost:8081` | `https://andrewyghub.github.io/verimesh-agentic-web/nordgrid/` | `https://nordgrid-compute.pages.dev` | Nordic hydro/geothermal low-carbon compute exchange (`8-18 gCO2e/kWh`), ECDSA P-256 signed quotes, hidden-iframe read bridge, independent confirmation popup for `lock_capacity_reservation` writing `sly_data.nordgrid_reservation_token`. |
+| **Origin 3: `helios-ecoaudit`** | `http://[::1]:8083` | `https://andrewyghub.github.io/verimesh-agentic-web/helios/` | `https://helios-ecoaudit.pages.dev` | Solar/nuclear fallback compute node (`22-35 gCO2e/kWh`) and independent EcoAudit signature & carbon auditor, independent confirmation popup for `open_arbitration_escrow` writing `sly_data.escrow_receipt_id`. |
+| **SDK: `packages/oaw-trust-kit`** | Zero-dependency ESM | Bundled at `/kit/` on all three demos | Reusable across any OAW site | Deterministic canonical JSON & WebCrypto ECDSA P-256 signing/verification (`crypto-receipt.js`), declarative policy guard & price-drift protection (`policy-guard.js`), CRUSE v1 presentation builders (`cruse-builders.js`), and `<oaw-trust-inspector>` Web Component (`trust-inspector.js`). |
 
 ### Key Protocol & Security Properties
 
@@ -137,6 +148,12 @@ To validate a production build in a temporary directory without leaving build ar
 node scripts/build-deployment.mjs --check-only
 ```
 
+To build the unified GitHub Pages HTTPS bundle (serving `/`, `/nordgrid/`, and `/helios/` with `.nojekyll` so `.well-known/*` discovery files remain accessible):
+
+```bash
+npm run build:gh-pages
+```
+
 ---
 
 ## Repository Structure
@@ -152,6 +169,7 @@ node scripts/build-deployment.mjs --check-only
 ├── scripts/
 │   ├── build-networks.mjs          # Sync runtime + trust-kit & compile .hocon networks
 │   ├── build-deployment.mjs        # Multi-origin HTTPS static deployment packager
+│   ├── build-gh-pages.mjs          # Unified GitHub Pages HTTPS 3-site bundle builder
 │   └── serve-all.mjs               # Local 3-origin HTTP server with CORS & worker CSP
 ├── sites/
 │   ├── verimesh-desk/              # Origin 1: Buyer procurement & settlement desk
