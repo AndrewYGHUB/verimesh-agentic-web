@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "nanda-agent/0.3",
+  "agentId": "urn:oaw:nordgrid_compute",
+  "name": "NordGrid Compute Exchange",
+  "role": "zero-carbon-compute-provider",
+  "origin": "https://andrewyghub.github.io",
+  "manifestUrl": "https://andrewyghub.github.io/verimesh-agentic-web/nordgrid/agent-manifest.json",
+  "agentCardUrl": "https://andrewyghub.github.io/verimesh-agentic-web/nordgrid/.well-known/agent-card.json",
+  "bridgeUrl": "https://andrewyghub.github.io/verimesh-agentic-web/nordgrid/bridge/action-bridge.html",
+  "verification": {
+    "signatureAlg": "ECDSA-P256-SHA256",
+    "keyMode": "webcrypto-origin-bound",
+    "quoteSchema": "oaw-quote/1.0",
+    "receiptSchema": "oaw-receipt/1.0",
+    "keyFingerprintPolicy": "sha256-jwk-thumbprint"
+  },
+  "capabilities": [
+    "get_provider_state",
+    "search_clusters",
+    "issue_signed_quote",
+    "lock_capacity_reservation"
+  ],
+  "compliance": [
+    "EU-GDPR",
+    "ISO-27001",
+    "SOC2-Type2",
+    "RE100-Verified",
+    "Zero-Egress"
+  ],
+  "peers": [
+    "https://andrewyghub.github.io",
+    "https://andrewyghub.github.io"
+  ]
+}

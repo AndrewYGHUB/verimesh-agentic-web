@@ -1,0 +1,82 @@
+{
+  "brand": "NordGrid Compute Exchange Assistant",
+  "networks": [
+    {
+      "name": "nordgrid_compute",
+      "front_man": "nordgrid_broker",
+      "hocon": "./nordgrid_compute.network.json",
+      "description": "Browse Nordic hydroelectric and geothermal zero-carbon GPU clusters, issue ECDSA P-256 signed compute quotes, and lock capacity reservations.",
+      "tags": [
+        "agentified-website",
+        "zero-carbon-compute",
+        "verifiable-quotes"
+      ],
+      "sample_queries": [
+        "Which Nordic zero-carbon clusters have at least 500 H100-SXM GPU-hours under 15 gCO2e/kWh?",
+        "Issue a signed reserved-sla quote for 240 GPU-hours on oslo-hydro-h100 starting next Monday.",
+        "Compare Lulea Hydro-B200 and Reykjavik Geo-A100 on total cost and carbon footprint for 400 GPU-hours.",
+        "Can you hold escrow funds or accept credit card payments directly on NordGrid?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://andrewyghub.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the VeriMesh federation peers listed in allowed_peers after visitor consent, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "nordgrid_compute",
+    "front_man": "nordgrid_broker",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0d5c63"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "nordgrid_compute",
+        "front_man": "nordgrid_broker",
+        "aliases": [
+          "nordgrid_compute",
+          "nordgrid_broker"
+        ],
+        "url": "nordgrid_compute"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_provider_state",
+      "search_clusters",
+      "issue_signed_quote",
+      "lock_capacity_reservation"
+    ]
+  }
+}

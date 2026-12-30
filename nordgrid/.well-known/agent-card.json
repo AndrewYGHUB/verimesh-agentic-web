@@ -1,0 +1,83 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "NordGrid Compute Exchange",
+  "description": "Nordic zero-carbon hydroelectric and geothermal GPU compute exchange issuing ECDSA P-256 signed quotes and capacity reservation receipts.",
+  "url": "https://andrewyghub.github.io/verimesh-agentic-web/nordgrid/",
+  "provider": {
+    "organization": "NordGrid Compute Exchange",
+    "url": "https://andrewyghub.github.io/verimesh-agentic-web/nordgrid/"
+  },
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true,
+    "verifiableReceipts": true,
+    "actionBridge": true
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "authentication": {
+    "schemes": [
+      "byok-client-side"
+    ]
+  },
+  "skills": [
+    {
+      "id": "get_provider_state",
+      "name": "Read Provider Catalog & Capacity",
+      "description": "Returns Nordic zero-carbon cluster catalog, pricing tiers, carbon intensity, compliance tags, and current capacity.",
+      "tags": [
+        "read",
+        "catalog",
+        "zero-carbon"
+      ]
+    },
+    {
+      "id": "search_clusters",
+      "name": "Search Zero-Carbon Clusters",
+      "description": "Filters Nordic GPU clusters by GPU model, minimum GPU-hours, maximum carbon intensity, and region.",
+      "tags": [
+        "read",
+        "search",
+        "carbon-cap"
+      ]
+    },
+    {
+      "id": "issue_signed_quote",
+      "name": "Issue ECDSA P-256 Signed Quote",
+      "description": "Calculates deterministic GPU compute pricing and RE100 certificate fees and signs a verifiable NGQ- quote envelope.",
+      "tags": [
+        "read",
+        "quote",
+        "ecdsa-p256"
+      ]
+    },
+    {
+      "id": "lock_capacity_reservation",
+      "name": "Lock Capacity Reservation",
+      "description": "Irreversibly locks cluster capacity with price-drift verification and issues an ECDSA-signed NGR- reservation receipt.",
+      "tags": [
+        "irreversible",
+        "reservation",
+        "receipt"
+      ]
+    }
+  ],
+  "oaw": {
+    "manifestUrl": "./agent-manifest.json",
+    "network": "nordgrid_compute",
+    "frontMan": "nordgrid_broker",
+    "bridgeUrl": "./bridge/action-bridge.html",
+    "signatureAlg": "ECDSA-P256-SHA256",
+    "keyFingerprintScope": "webcrypto-origin-ephemeral",
+    "quotePrefix": "NGQ",
+    "receiptPrefix": "NGR"
+  }
+}

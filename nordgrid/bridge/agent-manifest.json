@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "nordgrid_compute"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

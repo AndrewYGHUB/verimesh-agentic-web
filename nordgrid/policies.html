@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="NordGrid Compute Exchange pricing, RE100 carbon accounting, price-drift guard, and cross-origin bridge privacy policies.">
+    <title>Policies &amp; SLA · NordGrid Compute Exchange</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">NordGrid <span>Compute Exchange</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#clusters">Clusters</a>
+        <a href="index.html#quote-workbench">Quote &amp; Sign</a>
+        <a href="index.html#assistant">Broker Assistant</a>
+        <a href="policies.html" aria-current="page">Policies &amp; SLA</a>
+      </nav>
+    </header>
+    <main>
+      <section class="panel">
+        <h1>NordGrid Compute Exchange Policies &amp; SLA</h1>
+        <p>All pricing, carbon accounting, and cryptographic signatures on NordGrid Compute Exchange are deterministic and independently verifiable without calling a backend server.</p>
+      </section>
+      <section class="panel">
+        <h2>1. Pricing &amp; Guarantees of Origin</h2>
+        <ul>
+          <li>Priority multipliers: <code>spot-flex</code> (0.85x), <code>reserved-sla</code> (1.00x), <code>dedicated-burst</code> (1.22x).</li>
+          <li>Every quote includes a 1.5% Nordic RE100 Guarantees of Origin certificate fee (<code>greenCertFeeCents</code>).</li>
+          <li>Signed quotes remain valid for 24 hours from <code>issuedAt</code> (UTC ISO-8601).</li>
+        </ul>
+      </section>
+      <section class="panel">
+        <h2>2. Price-Drift Protection &amp; Release Fees</h2>
+        <ul>
+          <li><code>lock_capacity_reservation</code> recalculates total cost deterministically and refuses execution if <code>expectedTotalCents</code> differs by even 1 cent.</li>
+          <li>Cancellation release fees: 0% for <code>spot-flex</code>, 5% for <code>reserved-sla</code>, and 8% for <code>dedicated-burst</code>.</li>
+        </ul>
+      </section>
+      <section class="panel">
+        <h2>3. Cross-Origin Privacy &amp; sly_data Isolation</h2>
+        <ul>
+          <li>When invoked from VeriMesh Procurement Desk via Action Bridge, buyer organization and email are collected exclusively inside NordGrid's own top-level confirmation window.</li>
+          <li>Only <code>nordgrid_reservation_token</code> crosses back via explicit named <code>sly_data</code> allow-lists; no language model observes the token or buyer PII.</li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <p><a href="index.html">Return to NordGrid Compute Exchange</a></p>
+    </footer>
+  </body>
+</html>

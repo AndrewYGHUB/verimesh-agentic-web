@@ -1,0 +1,82 @@
+{
+  "brand": "HeliosGrid EcoAudit & Escrow Assistant",
+  "networks": [
+    {
+      "name": "helios_ecoaudit",
+      "front_man": "helios_auditor",
+      "hocon": "./helios_ecoaudit.network.json",
+      "description": "Issue backup solar/nuclear GPU compute quotes, run offline WebCrypto ECDSA P-256 quote audits with carbon and budget compliance checks, and open verifiable arbitration escrows.",
+      "tags": [
+        "agentified-website",
+        "eco-audit",
+        "arbitration-escrow"
+      ],
+      "sample_queries": [
+        "List HeliosGrid solar and nuclear backup GPU clusters and their compliance certifications.",
+        "Issue a signed reserved-sla quote for 300 GPU-hours on frankfurt-solar-h100 starting next Tuesday.",
+        "Explain how HeliosGrid EcoAudit verifies a cross-origin ECDSA P-256 signed quote and evaluates carbon caps.",
+        "Can HeliosGrid execute bank wire settlements or modify NordGrid capacity directly?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://andrewyghub.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the VeriMesh federation peers listed in allowed_peers after visitor consent, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "helios_ecoaudit",
+    "front_man": "helios_auditor",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#b87308"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "helios_ecoaudit",
+        "front_man": "helios_auditor",
+        "aliases": [
+          "helios_ecoaudit",
+          "helios_auditor"
+        ],
+        "url": "helios_ecoaudit"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_auditor_state",
+      "issue_signed_quote",
+      "audit_signed_quote",
+      "open_arbitration_escrow"
+    ]
+  }
+}

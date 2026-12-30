@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="NordGrid Compute Exchange: Nordic zero-carbon hydroelectric and geothermal GPU compute clusters with ECDSA P-256 signed quotes and verifiable reservation receipts.">
+    <title>NordGrid Compute Exchange · Zero-Carbon Nordic GPU Capacity</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="modulepreload" href="./runtime/index.js">
+    <link rel="modulepreload" href="./runtime/engine.js">
+    <link rel="modulepreload" href="./runtime/ui.js">
+    <link rel="modulepreload" href="./runtime/runner.js">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">NordGrid <span>Compute Exchange</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#clusters">Clusters</a>
+        <a href="#quote-workbench">Quote &amp; Sign</a>
+        <a href="#lock-workbench">Lock Capacity</a>
+        <a href="#trust">Trust Inspector</a>
+        <a href="#assistant">Broker Assistant</a>
+        <a href="policies.html">Policies &amp; SLA</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Origin 2 · Nordic Zero-Carbon Compute Exchange · OAW MVP 0.3</p>
+        <h1 id="hero-title">Audited Hydroelectric &amp; Geothermal GPU Capacity</h1>
+        <p>Every compute quote and capacity reservation on NordGrid is calculated deterministically in your browser and signed with an origin-bound WebCrypto ECDSA P-256 key. Zero backend proxies; full offline cryptographic verifiability.</p>
+        <div class="meta-strip">
+          <span>Active Signing Key Fingerprint: <code id="identity-fingerprint">initializing...</code></span>
+          <span>Federation Peers: <code>VeriMesh Desk</code> · <code>HeliosGrid EcoAudit</code></span>
+        </div>
+      </section>
+
+      <section id="clusters" aria-labelledby="clusters-heading">
+        <h2 id="clusters-heading">Zero-Carbon Nordic Clusters</h2>
+        <p class="note">Grid intensity reflects audited lifecycle gCO2e/kWh. All figures are simulated locally in browser storage; no real billing occurs.</p>
+        <div id="cluster-catalog" class="cluster-grid"></div>
+      </section>
+
+      <section id="quote-workbench" aria-labelledby="workbench-heading">
+        <h2 id="workbench-heading">Signed Quote &amp; Capacity Lock Workbench</h2>
+        <div class="workbench-grid">
+          <div class="panel">
+            <h3>1. Issue ECDSA P-256 Signed Quote</h3>
+            <form id="quote-form" novalidate>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="quote-clusterId">Cluster</label>
+                  <select id="quote-clusterId" name="clusterId"></select>
+                </div>
+                <div class="field">
+                  <label for="quote-priorityTier">Priority Tier</label>
+                  <select id="quote-priorityTier" name="priorityTier"></select>
+                </div>
+                <div class="field">
+                  <label for="quote-gpuHours">GPU-Hours (10-100000)</label>
+                  <input id="quote-gpuHours" name="gpuHours" type="number" min="10" max="100000" value="240" required>
+                </div>
+                <div class="field">
+                  <label for="quote-startDate">Start Date</label>
+                  <input id="quote-startDate" name="startDate" type="date" required>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="submit">Issue Signed Quote (NGQ-)</button>
+                <button type="button" id="verify-quote-btn" class="secondary">Verify Offline</button>
+                <button type="button" id="copy-quote-btn" class="secondary">Copy Quote JSON</button>
+              </div>
+              <p id="quote-status" class="note" role="status"></p>
+            </form>
+            <dl id="quote-summary" class="kv-grid"></dl>
+            <details>
+              <summary>Signed Quote Envelope JSON (oaw-quote/1.0)</summary>
+              <pre id="quote-json"></pre>
+            </details>
+          </div>
+
+          <div id="lock-workbench" class="panel">
+            <h3>2. Lock Capacity Reservation (Price-Drift Guarded)</h3>
+            <form id="lock-form" novalidate>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="lock-quoteId">Quote ID</label>
+                  <input id="lock-quoteId" name="quoteId" maxlength="32" required>
+                </div>
+                <div class="field">
+                  <label for="lock-clusterId">Cluster</label>
+                  <select id="lock-clusterId" name="clusterId"></select>
+                </div>
+                <div class="field">
+                  <label for="lock-gpuHours">GPU-Hours</label>
+                  <input id="lock-gpuHours" name="gpuHours" type="number" min="10" max="100000" required>
+                </div>
+                <div class="field">
+                  <label for="lock-startDate">Start Date</label>
+                  <input id="lock-startDate" name="startDate" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="lock-priorityTier">Priority Tier</label>
+                  <select id="lock-priorityTier" name="priorityTier"></select>
+                </div>
+                <div class="field">
+                  <label for="lock-expectedTotalCents">Expected Total (USD cents)</label>
+                  <input id="lock-expectedTotalCents" name="expectedTotalCents" type="number" min="1" required>
+                </div>
+                <div class="field">
+                  <label for="lock-buyerOrg">Buyer Organization</label>
+                  <input id="lock-buyerOrg" name="buyerOrg" maxlength="80" placeholder="Aurora Climate Labs AB" required>
+                </div>
+                <div class="field">
+                  <label for="lock-buyerEmail">Buyer Email</label>
+                  <input id="lock-buyerEmail" name="buyerEmail" type="email" maxlength="120" placeholder="ops@aurora-labs.example" required>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="submit">Lock Capacity &amp; Sign Receipt (NGR-)</button>
+              </div>
+              <p id="lock-status" class="note" role="status"></p>
+            </form>
+            <h4>Signed Capacity Reservations</h4>
+            <div id="reservation-list"></div>
+            <details>
+              <summary>Latest Signed Receipt JSON (oaw-receipt/1.0)</summary>
+              <pre id="latest-receipt-json">Lock a reservation to inspect its ECDSA P-256 receipt.</pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="trust" aria-labelledby="trust-heading">
+        <h2 id="trust-heading">Origin Protocol &amp; Signature Trust Inspector</h2>
+        <oaw-trust-inspector manifest-url="./agent-manifest.json" agent-card-url="./.well-known/agent-card.json" nanda-url="./.well-known/nanda-agent.json"></oaw-trust-inspector>
+      </section>
+
+      <section id="assistant" class="assistant-panel" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">NordGrid Broker Agent</h2>
+        <p class="note">Your chat messages and page action results are sent only to the LLM router you configure below. Irreversible capacity locks always require explicit modal confirmation.</p>
+        <p id="assistant-status" role="status">Connecting NordGrid broker assistant...</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>NordGrid Compute Exchange · Simulated Open Agentic Web MVP 0.3 Provider · <a href="policies.html">Policies &amp; SLA</a> · <a href="agent-manifest.json">agent-manifest.json</a></p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "verimesh_desk",
+      "front_man": "verimesh_concierge",
+      "aliases": [
+        "verimesh_desk",
+        "verimesh_concierge"
+      ],
+      "url": "verimesh_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

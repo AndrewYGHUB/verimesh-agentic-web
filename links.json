@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "networks": {
+    "verimesh_desk": {
+      "nordgrid_compute": "https://andrewyghub.github.io/verimesh-agentic-web/nordgrid/nordgrid_compute",
+      "helios_ecoaudit": "https://andrewyghub.github.io/verimesh-agentic-web/helios/helios_ecoaudit"
+    }
+  }
+}

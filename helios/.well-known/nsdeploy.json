@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "helios_ecoaudit",
+      "front_man": "helios_auditor",
+      "aliases": [
+        "helios_ecoaudit",
+        "helios_auditor"
+      ],
+      "url": "helios_ecoaudit"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
