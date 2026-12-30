@@ -10,6 +10,7 @@
   "scripts": {
     "build": "node scripts/build-networks.mjs",
     "build:deploy": "node scripts/build-deployment.mjs --out dist",
+    "build:gh-pages": "node scripts/build-gh-pages.mjs",
     "serve:local": "node scripts/serve-all.mjs",
     "test": "node --test tests/*.test.mjs",
     "verify:conformance": "node tests/conformance-runner.mjs"
