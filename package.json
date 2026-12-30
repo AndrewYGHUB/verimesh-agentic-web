@@ -1,0 +1,19 @@
+{
+  "name": "verimesh-open-agentic-web",
+  "version": "1.0.0",
+  "description": "VeriMesh: Multi-origin federated verifiable compute procurement and arbitration on Open Agentic Web MVP 0.3 with CRUSE generative UI and WebCrypto ECDSA P-256 receipts.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build-networks.mjs",
+    "build:deploy": "node scripts/build-deployment.mjs --out dist",
+    "serve:local": "node scripts/serve-all.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "verify:conformance": "node tests/conformance-runner.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

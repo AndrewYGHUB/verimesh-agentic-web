@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://verimesh.openagenticweb.org/schemas/verifiable-receipt.schema.json",
+  "title": "VeriMeshVerifiableReceipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "receiptId",
+    "actionType",
+    "status",
+    "quoteId",
+    "providerId",
+    "clusterId",
+    "gpuHours",
+    "buyerOrg",
+    "buyerEmail",
+    "totalCents",
+    "cancellationFeeCents",
+    "carbonGPerKwh",
+    "totalCarbonKg",
+    "issuedAt",
+    "intentHashSha256",
+    "signatureAlg",
+    "signatureB64",
+    "keyFingerprint",
+    "publicKeyJwk"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "oaw-receipt/1.0" },
+    "receiptId": { "type": "string", "pattern": "^(VMR|NGR|HLE)-[A-Z0-9]{6,12}$" },
+    "actionType": { "type": "string", "enum": ["settlement_commit", "settlement_revoke", "capacity_lock", "arbitration_escrow"] },
+    "status": { "type": "string", "enum": ["committed", "revoked", "reserved", "escrowed"] },
+    "quoteId": { "type": "string", "minLength": 3, "maxLength": 32 },
+    "providerId": { "type": "string", "enum": ["nordgrid_compute", "helios_ecoaudit", "verimesh_desk"] },
+    "clusterId": { "type": "string", "minLength": 2, "maxLength": 48 },
+    "gpuHours": { "type": "integer", "minimum": 10, "maximum": 100000 },
+    "buyerOrg": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "buyerEmail": { "type": "string", "format": "email", "maxLength": 120 },
+    "totalCents": { "type": "integer", "minimum": 0 },
+    "cancellationFeeCents": { "type": "integer", "minimum": 0 },
+    "carbonGPerKwh": { "type": "number", "minimum": 0, "maximum": 500 },
+    "totalCarbonKg": { "type": "number", "minimum": 0 },
+    "policySnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxBudgetCents": { "type": "integer", "minimum": 100, "maximum": 100000000 },
+        "maxCarbonGPerKwh": { "type": "number", "minimum": 0, "maximum": 500 },
+        "requiredCompliance": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["EU-GDPR", "ISO-27001", "SOC2-Type2", "RE100-Verified", "Zero-Egress"] }
+        },
+        "preferredRegions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 2, "maxLength": 40 }
+        },
+        "requireAuditPass": { "type": "boolean" }
+      }
+    },
+    "disputeWindowHours": { "type": "integer", "minimum": 1, "maximum": 720 },
+    "revokeReason": { "type": "string", "maxLength": 300 },
+    "auditDigest": { "type": "string", "maxLength": 128 },
+    "issuedAt": { "type": "string", "format": "date-time" },
+    "intentHashSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "signatureAlg": { "const": "ECDSA-P256-SHA256" },
+    "signatureB64": { "type": "string", "minLength": 40 },
+    "keyFingerprint": { "type": "string", "pattern": "^[a-f0-9]{16,64}$" },
+    "publicKeyJwk": { "type": "object" }
+  }
+}

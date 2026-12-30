@@ -1,0 +1,61 @@
+{
+  "protocol": "nanda-agent-facts/v1",
+  "agentId": "urn:nanda:verimesh:verimesh_desk",
+  "handle": "@verimesh-desk",
+  "name": "VeriMesh Procurement Desk",
+  "version": "0.3.0",
+  "description": "Buyer-side zero-carbon GPU procurement desk coordinating federated ECDSA-signed quotes, policy enforcement, and verifiable settlement receipts.",
+  "origin": "http://127.0.0.1:8080",
+  "endpoints": {
+    "manifest": "./agent-manifest.json",
+    "network": "./verimesh_desk.network.json",
+    "agentCard": "./.well-known/agent-card.json",
+    "actionBridge": "./bridge/action-bridge.html",
+    "policies": "./policies.html"
+  },
+  "verification": {
+    "algorithm": "ECDSA-P256-SHA256",
+    "keyFingerprint": "e7f4a21c8b09d35f4c12a9e03d71b684",
+    "mode": "webcrypto-offline-jwk"
+  },
+  "trust": {
+    "signingAlgorithm": "ECDSA-P256-SHA256",
+    "keyFingerprint": "e7f4a21c8b09d35f4c12a9e03d71b684",
+    "verificationMode": "webcrypto-offline-jwk",
+    "peerPolicy": "closed",
+    "allowedPeers": [
+      "http://localhost:8081",
+      "http://[::1]:8083"
+    ],
+    "irreversibleConfirmation": "browser-native-dialog",
+    "slyDataIsolation": "named-hop-whitelist"
+  },
+  "capabilities": [
+    "cruse-v1",
+    "action-bridge-v1",
+    "ecdsa-p256-receipts",
+    "policy-guard",
+    "multi-agent-separation",
+    "get_desk_state",
+    "get_governance_policies",
+    "evaluate_policy_fit",
+    "build_comparison_view",
+    "prefill_settlement_form",
+    "lookup_settlement",
+    "commit_settlement",
+    "revoke_settlement"
+  ],
+  "federatedPeers": [
+    {
+      "network": "nordgrid_compute",
+      "origin": "http://localhost:8081",
+      "role": "compute-exchange"
+    },
+    {
+      "network": "helios_ecoaudit",
+      "origin": "http://[::1]:8083",
+      "role": "reserve-and-ecoaudit"
+    }
+  ],
+  "updatedAt": "2026-12-30T08:00:00Z"
+}

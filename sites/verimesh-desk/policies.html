@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="VeriMesh Procurement Desk governance policies: carbon accounting, tiered cancellation fees, WebCrypto ECDSA verification, sly_data privacy, and arbitration escrow.">
+    <title>Governance Policies · VeriMesh Procurement Desk</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">VM</span>
+          <span class="brand-text">VeriMesh <strong>Procurement Desk</strong></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="index.html#topology">Topology</a>
+          <a href="index.html#procurement">Quotes &amp; Policy</a>
+          <a href="index.html#settlement">Settlement Desk</a>
+          <a href="index.html#assistant">AI Desk</a>
+          <a href="policies.html" aria-current="page">Policies</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-shell policies-shell">
+      <section class="hero-card compact" id="overview" aria-labelledby="policies-heading">
+        <p class="eyebrow">OPEN AGENTIC WEB MVP 0.3 · DETERMINISTIC GOVERNANCE</p>
+        <h1 id="policies-heading">Procurement Governance &amp; Settlement Policies</h1>
+        <p class="lead">Every quote evaluation, settlement commitment, and revocation on VeriMesh Procurement Desk enforces these deterministic rules identically across the manual desk, local site actions, and cross-origin bridge actions.</p>
+      </section>
+
+      <nav class="toc-strip" aria-label="Policy sections">
+        <a href="#policy-envelope">Policy Envelope</a>
+        <a href="#carbon-accounting">Carbon Accounting</a>
+        <a href="#cancellation">Cancellation Schedule</a>
+        <a href="#cryptography">ECDSA Verification</a>
+        <a href="#privacy-sly-data">sly_data Privacy</a>
+        <a href="#arbitration">Arbitration &amp; Limits</a>
+      </nav>
+
+      <section class="editorial-card" id="policy-envelope">
+        <h2>1. Buyer Policy Envelope &amp; Price Drift Guard</h2>
+        <ul>
+          <li>Every cluster quote is screened against the active buyer policy envelope: maximum budget ceiling (USD), maximum marginal carbon intensity (gCO2e/kWh), required compliance tags, optional preferred regions, and mandatory audit pass flag.</li>
+          <li>Supported compliance attestations are <code>EU-GDPR</code>, <code>ISO-27001</code>, <code>SOC2-Type2</code>, <code>RE100-Verified</code>, and <code>Zero-Egress</code>. Missing any required tag automatically disqualifies a quote.</li>
+          <li>Before any settlement is committed, VeriMesh checks <code>expectedTotalCents</code> against the signed quote total. A drift of even $0.01 (1 cent) aborts settlement immediately with zero ledger change.</li>
+        </ul>
+      </section>
+
+      <section class="editorial-card" id="carbon-accounting">
+        <h2>2. Carbon Intensity Accounting &amp; Federated Grids</h2>
+        <p>Total emissions (<code>totalCarbonKg</code>) are computed deterministically from cluster power draw (0.7 kW/GPU), GPU-hours, and verified regional grid carbon intensity (<code>gCO2e/kWh</code>).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Federated Origin</th>
+                <th scope="col">Energy Profile</th>
+                <th scope="col">Typical Carbon Band</th>
+                <th scope="col">Primary Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>NordGrid Green Compute Exchange (Origin 2)</td>
+                <td>Nordic Hydro &amp; Geothermal</td>
+                <td>8 - 18 gCO2e/kWh</td>
+                <td>Primary ultra-low-carbon GPU capacity &amp; signed quotes</td>
+              </tr>
+              <tr>
+                <td>HeliosGrid Reserve &amp; EcoAudit (Origin 3)</td>
+                <td>Solar &amp; Nuclear Baseload Reserve</td>
+                <td>22 - 35 gCO2e/kWh</td>
+                <td>Reserve capacity, independent signature audit &amp; arbitration escrow</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="editorial-card" id="cancellation">
+        <h2>3. Deterministic Tiered Cancellation &amp; Revocation Schedule</h2>
+        <p>Committed settlements cannot be edited in place. To modify GPU-hours, cluster, or dates, revoke the existing receipt and commit a new settlement under the updated signed quote.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Elapsed Time Since Receipt Issuance</th>
+                <th scope="col">Revocation Fee</th>
+                <th scope="col">Fee Drift Protection</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Within 24 hours of issuance (&lt;= 24h)</td>
+                <td>0% (Free cancellation)</td>
+                <td><code>expectedFeeCents</code> must match real-time lookup</td>
+              </tr>
+              <tr>
+                <td>More than 24 hours after issuance (&gt; 24h)</td>
+                <td>10% of total settlement amount (rounded to nearest cent)</td>
+                <td><code>expectedFeeCents</code> mismatch rejects revocation before dialog</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Revocation requires the exact <code>receiptId</code> and matching <code>buyerEmail</code> on the committed receipt. Revoked receipts receive a new ECDSA P-256 signed revocation envelope preserving full audit traceability.</p>
+      </section>
+
+      <section class="editorial-card" id="cryptography">
+        <h2>4. WebCrypto ECDSA P-256 Receipts &amp; Offline Verification</h2>
+        <ul>
+          <li>All quotes (<code>oaw-quote/1.0</code>) and receipts (<code>oaw-receipt/1.0</code>) are serialized with deterministic canonical JSON, hashed with SHA-256 (<code>intentHashSha256</code>), and signed in-browser via WebCrypto <code>ECDSA-P256-SHA256</code>.</li>
+          <li>Every signed artifact embeds its verification <code>publicKeyJwk</code> and <code>keyFingerprint</code> so any party or <a href="index.html#trust-inspector-section">VeriMesh Trust Inspector</a> can verify integrity offline with zero server dependency.</li>
+          <li>Altering 1 cent in <code>totalCents</code> or 0.1 g in <code>carbonGPerKwh</code> invalidates both the intent hash and ECDSA signature and is rejected by <code>commit_settlement</code>.</li>
+        </ul>
+      </section>
+
+      <section class="editorial-card" id="privacy-sly-data">
+        <h2>5. Private Context (sly_data) &amp; BYOK Key Isolation</h2>
+        <ul>
+          <li>Cross-origin private tokens are strictly limited to two explicitly whitelisted fields: <code>nordgrid_reservation_token</code> and <code>escrow_receipt_id</code>. Wildcards (<code>true</code> or <code>*</code>) are forbidden across the entire network.</li>
+          <li><code>commit_settlement</code> reads available private tokens via <code>slyData.reads</code> solely to bind their SHA-256 digest into <code>auditDigest</code>; plaintext tokens are never echoed into receipts or LLM messages.</li>
+          <li>Visitor BYOK LLM keys remain local to the browser and are transmitted strictly to the selected LLM router (default <code>https://api.otari.ai/api/v1</code>).</li>
+        </ul>
+      </section>
+
+      <section class="editorial-card" id="arbitration">
+        <h2>6. Arbitration Escrow &amp; Scope Boundaries</h2>
+        <ul>
+          <li>Cross-origin irreversible operations (locking capacity on NordGrid or opening an arbitration escrow on HeliosGrid) open an independent confirmation window on the partner's own origin where the visitor directly enters organization and email details.</li>
+          <li>Simulation notice: VeriMesh Procurement Desk is a pure static Open Agentic Web reference implementation. It does not execute bank wire transfers, charge credit cards, or dispatch physical cloud GPU instances; all keys and ledger records remain local to your browser.</li>
+        </ul>
+        <p>Return to the <a href="index.html">VeriMesh Procurement Desk</a> to compare quotes, sign settlements, or inspect cryptographic receipts.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>VeriMesh Procurement Desk · Open Agentic Web MVP 0.3 · <a href="index.html">Procurement Desk</a> · <a href="mailto:desk@verimesh.example">desk@verimesh.example</a></p>
+        <p class="muted">Zero external CDN dependencies · Browser-native WebCrypto ECDSA P-256 · Apache-2.0</p>
+      </div>
+    </footer>
+  </body>
+</html>

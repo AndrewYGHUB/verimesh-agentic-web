@@ -1,0 +1,83 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "HeliosGrid EcoAudit & Escrow",
+  "description": "Solar/nuclear fallback GPU compute provider and independent EcoAudit ECDSA P-256 quote verifier and arbitration escrow authority.",
+  "url": "http://[::1]:8083/",
+  "provider": {
+    "organization": "HeliosGrid EcoAudit & Escrow",
+    "url": "http://[::1]:8083/"
+  },
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true,
+    "verifiableReceipts": true,
+    "actionBridge": true
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "authentication": {
+    "schemes": [
+      "byok-client-side"
+    ]
+  },
+  "skills": [
+    {
+      "id": "get_auditor_state",
+      "name": "Read Auditor & Fallback Compute Catalog",
+      "description": "Returns HeliosGrid solar/nuclear compute clusters, EcoAudit verification rules, and auditor signing key fingerprint.",
+      "tags": [
+        "read",
+        "catalog",
+        "audit"
+      ]
+    },
+    {
+      "id": "issue_signed_quote",
+      "name": "Issue HeliosGrid Signed Quote",
+      "description": "Calculates deterministic pricing and carbon intensity for HeliosGrid backup nodes and signs an HLQ- quote envelope.",
+      "tags": [
+        "read",
+        "quote",
+        "ecdsa-p256"
+      ]
+    },
+    {
+      "id": "audit_signed_quote",
+      "name": "Verify & Audit Cross-Origin Signed Quote",
+      "description": "Performs offline WebCrypto ECDSA P-256 signature verification, expiry checks, arithmetic checks, and policy compliance scoring.",
+      "tags": [
+        "read",
+        "audit",
+        "cryptographic-verification"
+      ]
+    },
+    {
+      "id": "open_arbitration_escrow",
+      "name": "Open Arbitration Escrow Receipt",
+      "description": "Irreversibly opens an arbitration escrow with dispute window and policy snapshot, signing an HLE- verifiable receipt.",
+      "tags": [
+        "irreversible",
+        "escrow",
+        "receipt"
+      ]
+    }
+  ],
+  "oaw": {
+    "manifestUrl": "./agent-manifest.json",
+    "network": "helios_ecoaudit",
+    "frontMan": "helios_auditor",
+    "bridgeUrl": "./bridge/action-bridge.html",
+    "signatureAlg": "ECDSA-P256-SHA256",
+    "keyFingerprintScope": "webcrypto-origin-ephemeral",
+    "quotePrefix": "HLQ",
+    "receiptPrefix": "HLE"
+  }
+}

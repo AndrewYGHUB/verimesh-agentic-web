@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "nordgrid_compute",
+      "front_man": "nordgrid_broker",
+      "aliases": [
+        "nordgrid_compute",
+        "nordgrid_broker"
+      ],
+      "url": "nordgrid_compute"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

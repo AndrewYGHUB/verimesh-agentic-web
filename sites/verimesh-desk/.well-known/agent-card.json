@@ -1,0 +1,131 @@
+{
+  "name": "VeriMesh Procurement Desk",
+  "description": "Federated zero-carbon AI compute procurement desk with 3-agent separation of duties, CRUSE generative UI, WebCrypto ECDSA P-256 verifiable receipts, and browser-enforced confirmation.",
+  "url": "http://127.0.0.1:8080/",
+  "version": "0.3.0",
+  "protocolVersion": "0.3.0",
+  "provider": {
+    "organization": "VeriMesh Open Agentic Federation",
+    "url": "http://127.0.0.1:8080/"
+  },
+  "documentationUrl": "http://127.0.0.1:8080/policies.html",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true,
+    "extensions": [
+      {
+        "uri": "https://openagenticweb.org/extensions/oaw-mvp-0.3",
+        "description": "Browser-executed Neuro SAN network with Action Bridge, CRUSE v1, sly_data hop whitelisting, and WebCrypto ECDSA P-256 receipts.",
+        "required": false
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "authentication": {
+    "schemes": [
+      "byok-client-router"
+    ],
+    "credentials": null,
+    "note": "No account login required. Visitors bring their own LLM router key stored locally in the browser; deterministic quote verification and settlement tooling work offline."
+  },
+  "verification": {
+    "algorithm": "ECDSA-P256-SHA256",
+    "keyFingerprint": "e7f4a21c8b09d35f4c12a9e03d71b684",
+    "mode": "webcrypto-offline-jwk"
+  },
+  "skills": [
+    {
+      "id": "compare_signed_quotes",
+      "name": "Federated Signed Quote Comparison",
+      "description": "Solicit ECDSA-signed GPU cluster quotes from NordGrid and HeliosGrid, verify signatures offline, rank by policy fit, and render CRUSE chart/table/choice views.",
+      "tags": [
+        "verifiable-commerce",
+        "carbon-accounting",
+        "cruse"
+      ],
+      "examples": [
+        "Compare signed H100-SXM quotes for 400 GPU-hours starting next Monday under $2,500 and 30 gCO2e/kWh with EU-GDPR and ISO-27001 compliance.",
+        "Prefill the settlement form with the best verified low-carbon cluster quote for 400 GPU-hours."
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "text/plain",
+        "application/json"
+      ]
+    },
+    {
+      "id": "evaluate_governance_policy",
+      "name": "Procurement Policy & Carbon Cap Guard",
+      "description": "Evaluate cluster quotes against buyer budget ceiling, gCO2e/kWh carbon cap, compliance tags (EU-GDPR, ISO-27001, SOC2-Type2, RE100-Verified, Zero-Egress), preferred regions, and audit requirements.",
+      "tags": [
+        "policy-guard",
+        "esg",
+        "compliance"
+      ],
+      "examples": [
+        "What are VeriMesh's cancellation fee windows, carbon cap governance rules, and arbitration escrow policies?"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "text/plain",
+        "application/json"
+      ]
+    },
+    {
+      "id": "verifiable_settlement_lifecycle",
+      "name": "Verifiable Settlement Commit & Revocation",
+      "description": "Execute browser-confirmed settlement commits and tiered-fee revocations with WebCrypto ECDSA P-256 signed receipts and SHA-256 sly_data audit digest binding.",
+      "tags": [
+        "settlement",
+        "ecdsa-p256",
+        "irreversible-confirmation"
+      ],
+      "examples": [
+        "Look up settlement receipt VMR-SEED01 for ops@alpine-climate.org and tell me what revoking it today would cost."
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "text/plain",
+        "application/json"
+      ]
+    }
+  ],
+  "extensions": {
+    "openAgenticWeb": {
+      "profile": "oaw-mvp-0.3",
+      "manifestUrl": "./agent-manifest.json",
+      "networkName": "verimesh_desk",
+      "frontMan": "verimesh_concierge",
+      "actionBridge": "./bridge/action-bridge.html",
+      "allowedPeers": [
+        "http://localhost:8081",
+        "http://[::1]:8083"
+      ],
+      "peerPolicyMode": "closed",
+      "signingAlgorithm": "ECDSA-P256-SHA256",
+      "keyFingerprint": "e7f4a21c8b09d35f4c12a9e03d71b684",
+      "slyDataFields": [
+        "nordgrid_reservation_token",
+        "escrow_receipt_id"
+      ],
+      "nandaDescriptor": "./.well-known/nanda-agent.json"
+    }
+  }
+}

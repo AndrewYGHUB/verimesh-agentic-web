@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="HeliosGrid EcoAudit cryptographic quote verification methodology, carbon ceiling rules, and arbitration escrow terms.">
+    <title>Audit Standards · HeliosGrid EcoAudit &amp; Escrow</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">HeliosGrid <span>EcoAudit &amp; Escrow</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#clusters">Backup Nodes</a>
+        <a href="index.html#audit-workbench">EcoAudit Verifier</a>
+        <a href="index.html#assistant">Auditor Assistant</a>
+        <a href="policies.html" aria-current="page">Audit Standards</a>
+      </nav>
+    </header>
+    <main>
+      <section class="panel">
+        <h1>HeliosGrid EcoAudit &amp; Arbitration Escrow Standards</h1>
+        <p>HeliosGrid acts both as a promotional solar/nuclear fallback compute provider and as an independent, browser-native cryptographic auditor for any Open Agentic Web signed quote.</p>
+      </section>
+      <section class="panel">
+        <h2>1. Offline ECDSA P-256 Quote Audit Checklist</h2>
+        <ul>
+          <li>Canonical JSON intent hash verification (<code>intentHashSha256</code>) and WebCrypto ECDSA P-256 signature verification against embedded <code>publicKeyJwk</code>.</li>
+          <li>Timestamp expiry check (<code>expiresAt &gt; now</code>) and exact integer arithmetic validation (<code>unitRateCents * gpuHours === subtotalCents</code> and <code>subtotalCents + greenCertFeeCents === totalCents</code>).</li>
+          <li>Buyer policy enforcement across budget ceiling, grid carbon intensity ceiling (<code>gCO2e/kWh</code>), and mandatory compliance tags.</li>
+        </ul>
+      </section>
+      <section class="panel">
+        <h2>2. Arbitration Escrow Receipts &amp; Private sly_data</h2>
+        <ul>
+          <li>Each escrow receipt (<code>HLE-...</code>) binds <code>disputeWindowHours</code> (1-720h), a 2% arbitration bond (<code>cancellationFeeCents</code>), <code>policySnapshot</code>, and an ECDSA P-256 signature.</li>
+          <li>When opened via cross-origin Action Bridge from VeriMesh Procurement Desk, buyer details stay inside HeliosGrid's confirmation window and only <code>escrow_receipt_id</code> returns via named <code>sly_data</code>.</li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <p><a href="index.html">Return to HeliosGrid EcoAudit &amp; Escrow</a></p>
+    </footer>
+  </body>
+</html>

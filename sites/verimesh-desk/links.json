@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "networks": {
+    "verimesh_desk": {
+      "nordgrid_compute": "http://localhost:8081/nordgrid_compute",
+      "helios_ecoaudit": "http://[::1]:8083/helios_ecoaudit"
+    }
+  }
+}

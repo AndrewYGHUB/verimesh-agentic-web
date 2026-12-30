@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="VeriMesh Procurement Desk: federated zero-carbon GPU compute procurement with 3-agent isolation, CRUSE generative UI, WebCrypto ECDSA P-256 receipts, and offline trust inspection.">
+    <title>VeriMesh Procurement Desk · Verifiable Zero-Carbon Compute</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="./kit/trust-inspector.js"></script>
+    <script type="module" src="./js/app.js"></script>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">VM</span>
+          <span class="brand-text">VeriMesh <strong>Procurement Desk</strong></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#topology">Topology</a>
+          <a href="#procurement">Quotes &amp; Policy</a>
+          <a href="#settlement">Settlement</a>
+          <a href="#assistant">AI Desk</a>
+          <a href="#trust-inspector-section">Trust Inspector</a>
+          <a href="policies.html">Policies</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero-card" id="topology" aria-labelledby="desk-heading">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <p class="eyebrow">ORIGIN 1 · VERIFIABLE COMPUTE PROCUREMENT · OPEN AGENTIC WEB MVP 0.3</p>
+            <h1 id="desk-heading">Zero-Carbon Compute Procurement with Cryptographic Proof</h1>
+            <p id="about" class="lead">Compare ECDSA-signed GPU cluster quotes across three independent web origins, enforce strict budget and carbon ceilings in deterministic browser code, and issue offline-verifiable P-256 settlement receipts.</p>
+          </div>
+          <div class="identity-pill-box" aria-live="polite">
+            <span class="pill-label">Local Desk Identity (ECDSA P-256)</span>
+            <code id="desk-key-fingerprint" class="mono-code">Initializing WebCrypto key...</code>
+            <span class="pill-meta">Zero backend · Offline verification ready</span>
+          </div>
+        </div>
+
+        <p id="demo-note" class="notice-banner">Browser-local reference desk: all quote signing, ledger entries, and keys run locally in your browser without account login or live billing. No wire transfer, card payment, or live GPU dispatch occurs.</p>
+
+        <div class="topology-grid" aria-label="Three-origin federated architecture">
+          <article class="origin-card origin-active">
+            <div class="origin-head">
+              <span class="origin-badge badge-emerald">Origin 1 · Active Desk</span>
+              <code class="origin-url">http://127.0.0.1:8080</code>
+            </div>
+            <h2>VeriMesh Procurement Desk</h2>
+            <p>3-agent separation (<code>verimesh_concierge</code>, <code>procurement_negotiator</code>, <code>settlement_executor</code>), CRUSE v1 UI, local <code>&lt;dialog&gt;</code> confirmation, and named <code>sly_data</code> hop whitelist.</p>
+          </article>
+
+          <article class="origin-card">
+            <div class="origin-head">
+              <span class="origin-badge badge-slate">Origin 2 · Partner Exchange</span>
+              <code class="origin-url">http://localhost:8081</code>
+            </div>
+            <h2>NordGrid Green Compute</h2>
+            <p>Nordic hydro &amp; geothermal clusters (<strong>8-18 gCO2e/kWh</strong>), ECDSA quote signing, and independent confirmation window writing <code>nordgrid_reservation_token</code>.</p>
+            <a id="partner-nordgrid-link" class="origin-link" href="http://localhost:8081/" target="_blank" rel="noopener">Open NordGrid Exchange &rarr;</a>
+          </article>
+
+          <article class="origin-card">
+            <div class="origin-head">
+              <span class="origin-badge badge-amber">Origin 3 · Reserve &amp; Auditor</span>
+              <code class="origin-url">http://[::1]:8083</code>
+            </div>
+            <h2>HeliosGrid Reserve &amp; EcoAudit</h2>
+            <p>Solar-nuclear reserve clusters (<strong>22-35 gCO2e/kWh</strong>), independent signature &amp; carbon audit, and escrow window writing <code>escrow_receipt_id</code>.</p>
+            <a id="partner-helios-link" class="origin-link" href="http://[::1]:8083/" target="_blank" rel="noopener">Open HeliosGrid EcoAudit &rarr;</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="procurement" class="workspace-grid" aria-labelledby="procurement-heading">
+        <div class="editorial-card policy-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">POLICY ENVELOPE GUARD</p>
+              <h2 id="procurement-heading">Buyer Governance Criteria</h2>
+            </div>
+            <span class="badge-emerald">Deterministic</span>
+          </div>
+          <form id="policy-form" class="stacked-form" novalidate>
+            <div class="field-pair">
+              <div class="field">
+                <label for="policy-maxBudgetUsd">Max Budget (USD)</label>
+                <input id="policy-maxBudgetUsd" type="number" min="1" max="1000000" step="10" value="2500" required>
+              </div>
+              <div class="field">
+                <label for="policy-maxCarbon">Max Carbon (gCO2e/kWh)</label>
+                <input id="policy-maxCarbon" type="number" min="0" max="500" step="1" value="30" required>
+              </div>
+            </div>
+
+            <fieldset class="checkbox-fieldset">
+              <legend>Required Compliance Tags</legend>
+              <div class="checkbox-grid" id="policy-compliance-group">
+                <label class="check-chip"><input type="checkbox" name="compliance" value="EU-GDPR" checked><span>EU-GDPR</span></label>
+                <label class="check-chip"><input type="checkbox" name="compliance" value="ISO-27001" checked><span>ISO-27001</span></label>
+                <label class="check-chip"><input type="checkbox" name="compliance" value="SOC2-Type2"><span>SOC2-Type2</span></label>
+                <label class="check-chip"><input type="checkbox" name="compliance" value="RE100-Verified"><span>RE100-Verified</span></label>
+                <label class="check-chip"><input type="checkbox" name="compliance" value="Zero-Egress"><span>Zero-Egress</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="policy-regions">Preferred Regions (comma-separated, optional)</label>
+              <input id="policy-regions" type="text" value="NO-West, IS-Reykjavik, SE-North" maxlength="120">
+            </div>
+
+            <label class="toggle-line">
+              <input id="policy-requireAudit" type="checkbox" checked>
+              <span>Require passing ECDSA signature &amp; carbon audit before settlement</span>
+            </label>
+
+            <div class="btn-row">
+              <button type="submit" class="btn-primary">Apply Policy Filter</button>
+              <button type="button" id="policy-reset-btn" class="btn-ghost">Reset Defaults</button>
+            </div>
+          </form>
+          <div id="policy-summary" class="status-box" aria-live="polite"></div>
+        </div>
+
+        <div class="editorial-card quotes-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">ECDSA P-256 SIGNED SAMPLES · OFFLINE DEMO READY</p>
+              <h2>Reference Federated Cluster Quotes</h2>
+            </div>
+            <button type="button" id="refresh-quotes-btn" class="btn-ghost btn-sm">Re-evaluate Fit</button>
+          </div>
+          <p class="muted-copy">These two reference quotes are signed live in your browser with WebCrypto ECDSA P-256 so you can test policy scoring, offline verification, 1-cent tamper detection, and settlement immediately without an LLM API key.</p>
+          <div id="quotes-list" class="quotes-grid"></div>
+          <div id="quote-verify-banner" class="verify-banner" hidden aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="settlement" class="workspace-grid settlement-grid" aria-labelledby="settlement-heading">
+        <div class="editorial-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">IRREVERSIBLE SETTLEMENT WORKBENCH</p>
+              <h2 id="settlement-heading">Commit Verifiable Settlement</h2>
+            </div>
+            <span class="badge-amber">ECDSA Signed</span>
+          </div>
+
+          <div id="bound-quote-status" class="bound-banner">
+            No signed quote bound yet. Select a reference quote above or enter settlement parameters below.
+          </div>
+
+          <form id="settlement-form" class="stacked-form" novalidate>
+            <div class="field-pair">
+              <div class="field">
+                <label for="settle-quoteId">Quote ID</label>
+                <input id="settle-quoteId" type="text" maxlength="32" placeholder="NGQ-REF401" required>
+              </div>
+              <div class="field">
+                <label for="settle-providerId">Provider</label>
+                <select id="settle-providerId" required>
+                  <option value="nordgrid_compute">nordgrid_compute (Origin 2)</option>
+                  <option value="helios_ecoaudit">helios_ecoaudit (Origin 3)</option>
+                  <option value="verimesh_desk">verimesh_desk (Origin 1)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-pair">
+              <div class="field">
+                <label for="settle-clusterId">Cluster ID</label>
+                <input id="settle-clusterId" type="text" maxlength="48" placeholder="ng-fjord-h100-01" required>
+              </div>
+              <div class="field">
+                <label for="settle-gpuHours">GPU-Hours</label>
+                <input id="settle-gpuHours" type="number" min="10" max="100000" step="10" value="400" required>
+              </div>
+            </div>
+
+            <div class="field-pair">
+              <div class="field">
+                <label for="settle-totalUsd">Expected Total (USD)</label>
+                <input id="settle-totalUsd" type="number" min="0.01" max="1000000" step="0.01" placeholder="1180.00" required>
+              </div>
+              <div class="field">
+                <label for="settle-carbon">Carbon Intensity (gCO2e/kWh)</label>
+                <input id="settle-carbon" type="number" min="0" max="500" step="0.1" value="11.4" required>
+              </div>
+            </div>
+
+            <div class="field-pair">
+              <div class="field">
+                <label for="settle-buyerOrg">Buyer Organization</label>
+                <input id="settle-buyerOrg" type="text" maxlength="80" placeholder="Alpine Climate Labs" required>
+              </div>
+              <div class="field">
+                <label for="settle-buyerEmail">Buyer Email</label>
+                <input id="settle-buyerEmail" type="email" maxlength="120" placeholder="ops@alpine-climate.org" required>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="submit" class="btn-primary">Review &amp; Sign Settlement</button>
+              <button type="button" id="clear-settlement-btn" class="btn-ghost">Clear Form</button>
+            </div>
+          </form>
+
+          <div id="settlement-confirmation" class="confirmation-card" hidden tabindex="-1" aria-live="polite"></div>
+        </div>
+
+        <div class="editorial-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">LEDGER LOOKUP &amp; TIERED REVOCATION</p>
+              <h2>Manage Settlement Receipts</h2>
+            </div>
+            <button type="button" id="load-seed-receipt-btn" class="btn-ghost btn-sm">Load VMR-SEED01</button>
+          </div>
+
+          <p class="muted-copy">Free revocation within 24 hours (0%); 10% deterministic fee after 24 hours. Pre-seeded receipt <code>VMR-SEED01</code> belongs to <code>ops@alpine-climate.org</code>.</p>
+
+          <form id="lookup-form" class="stacked-form" novalidate>
+            <div class="field-pair">
+              <div class="field">
+                <label for="lookup-receiptId">Receipt ID</label>
+                <input id="lookup-receiptId" type="text" maxlength="20" placeholder="VMR-SEED01" required>
+              </div>
+              <div class="field">
+                <label for="lookup-buyerEmail">Buyer Email</label>
+                <input id="lookup-buyerEmail" type="email" maxlength="120" placeholder="ops@alpine-climate.org" required>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn-primary">Lookup Receipt &amp; Fee</button>
+            </div>
+          </form>
+
+          <div id="lookup-result" class="lookup-card" aria-live="polite"></div>
+
+          <div class="ledger-block">
+            <div class="ledger-head">
+              <h3>Browser Settlement Ledger</h3>
+              <span id="ledger-count" class="count-pill">0 receipts</span>
+            </div>
+            <div id="ledger-list" class="ledger-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="assistant" class="editorial-card assistant-section" aria-labelledby="assistant-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">NEURO SAN BROWSER RUNTIME · CRUSE V1 · 3-AGENT ISOLATION</p>
+            <h2 id="assistant-heading">VeriMesh Federated AI Procurement Desk</h2>
+          </div>
+          <div class="agent-role-pills" aria-label="Internal agent roles">
+            <span class="role-pill">verimesh_concierge</span>
+            <span class="role-pill">procurement_negotiator</span>
+            <span class="role-pill role-restricted">settlement_executor</span>
+          </div>
+        </div>
+
+        <p class="muted-copy">Your chat messages and page data go directly from this browser to the LLM router you select in settings (default <code>https://api.otari.ai/api/v1</code>). Every cross-origin call requires your consent card approval, and every irreversible settlement or revocation requires explicit confirmation.</p>
+
+        <div class="sample-queries-bar" aria-label="Quick example prompts">
+          <span class="sample-label">Try a prompt:</span>
+          <div id="sample-queries" class="sample-chips"></div>
+        </div>
+
+        <p id="assistant-status" class="assistant-status" role="status">Connecting the VeriMesh browser agent runtime… Manual quote verification and settlement remain available at all times.</p>
+
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>AI model settings (BYOK)</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+
+      <section id="trust-inspector-section" class="editorial-card trust-section" aria-labelledby="trust-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">REUSABLE OAW TRUST KIT · A2A + NANDA + WEBCRYPTO</p>
+            <h2 id="trust-heading">Live Protocol &amp; Receipt Trust Inspector</h2>
+          </div>
+          <span id="inspector-event-status" class="badge-emerald">Listening for verimesh:receipt-issued</span>
+        </div>
+        <p class="muted-copy">Powered by the zero-dependency <code>&lt;oaw-trust-inspector&gt;</code> web component from <code>oaw-trust-kit</code>. Inspects <code>agent-manifest.json</code>, <code>.well-known/agent-card.json</code>, <code>.well-known/nanda-agent.json</code>, and verifies every signed quote or settlement receipt offline.</p>
+        <div class="inspector-mount">
+          <oaw-trust-inspector
+            id="verimesh-trust-inspector"
+            manifest-url="./agent-manifest.json"
+            agent-card-url="./.well-known/agent-card.json"
+            nanda-url="./.well-known/nanda-agent.json"
+          ></oaw-trust-inspector>
+        </div>
+      </section>
+
+      <p id="status-live" class="visually-hidden" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p id="contact">VeriMesh Procurement Desk · Origin 1 (<a href="http://127.0.0.1:8080/">http://127.0.0.1:8080</a>) · <a href="mailto:desk@verimesh.example">desk@verimesh.example</a> · <a href="policies.html">Governance Policies</a></p>
+        <p id="partners-note" class="muted">Federated Partners: <a href="http://localhost:8081/">NordGrid Green Compute Exchange</a> · <a href="http://[::1]:8083/">HeliosGrid Reserve &amp; EcoAudit</a></p>
+        <p id="limits-note" class="muted">Unsupported capabilities: wire transfers, credit card billing, live cloud GPU dispatch, and in-place settlement mutation (revoke and re-settle instead).</p>
+      </div>
+    </footer>
+  </body>
+</html>
